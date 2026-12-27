@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Photobooth</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Photobooth Saya</h1>
+  <div id="bingkai"></div>
+
+    <video id="kamera" autoplay playsinline muted></video>
+    <h2 id="hitung"></h2>
+    <button id="tombol">Ambil Foto</button>
+    <p>
+  Atau upload 4 foto:
+  <input type="file" id="upload" accept="image/*" multiple>
+</p>
+<label><input type="checkbox" id="bw"> Hitam putih</label>
+    <div id="hasil"></div>
+    <div id="stiker"></div>
+    <canvas id="strip"></canvas>
+    <button id="unduh">Unduh Strip</button>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+body {
+  margin: 0;
+  padding: 16px;
+  min-height: 100vh;
+  text-align: center;
+  font-family: sans-serif;
+  color: #33415c;
+  background: linear-gradient(#8ec5ee, #dff1fc);
+}
+h1 { font-family: cursive; font-size: 40px; }
+
+/* awan */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 180px 60px at 15% 20%, white, transparent),
+    radial-gradient(ellipse 240px 80px at 85% 35%, white, transparent),
+    radial-gradient(ellipse 200px 70px at 25% 75%, white, transparent),
+    radial-gradient(ellipse 260px 90px at 80% 90%, white, transparent);
+  animation: melayang 12s ease-in-out infinite alternate;
+}
+@keyframes melayang { to { transform: translateX(40px); } }
+
+/* kilauan */
+.kilau {
+  position: fixed;
+  z-index: -1;
+  color: white;
+  animation: kelip 2s ease-in-out infinite alternate;
+}
+@keyframes kelip { from { opacity: 0.2; } to { opacity: 1; } }
+
+/* kamera dan tombol */
+video { width: 100%; max-width: 400px; border: 8px solid white; border-radius: 16px; box-sizing: border-box; }
+button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 999px;
+  background: white;
+  cursor: pointer;
+}
+button:hover { transform: scale(1.05); }
+button:disabled { opacity: 0.5; }
+
+/* slider bingkai */
+#bingkai {
+  display: flex;
+  justify-content: safe center;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 16px;
+}
+#bingkai button {
+  flex: 0 0 100px;
+  height: 180px;
+  padding: 4px;
+  scroll-snap-align: center;
+  border: 4px solid white;
+  border-radius: 8px;
+}
+#bingkai button.aktif { border-color: #e84a7f; }
+
+/* foto, stiker, strip */
+#hasil canvas { margin: 4px; border-radius: 8px; }
+#hasil.hitam-putih canvas { filter: grayscale(1); }
+#stiker button { font-size: 32px; margin: 4px; padding: 6px 12px; }
+#strip { display: block; margin: 16px auto; width: 100%; max-width: 300px; touch-action: none; }
